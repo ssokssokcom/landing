@@ -25,3 +25,11 @@ const {error}=await sb.from('applications').insert({name,phone,gender:g.value,bi
 if(error){btn.disabled=false;btn.innerHTML='상담 신청하기';err('접수 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.');console.warn(error);return}
 $('#form').style.display='none';$('#done').classList.add('on');$('#done').scrollIntoView({block:'center',behavior:'smooth'});
 });
+/* 무료 만세력에서 넘어온 값 채우기 */
+(function(){const q=new URLSearchParams(location.search);if(!q.get('y'))return;
+const g=q.get('g');if(g==='남성')$('#gm').checked=true;if(g==='여성')$('#gf').checked=true;
+if(q.get('n'))$('#name').value=q.get('n');
+$('#by').value=q.get('y');$('#bm').value=q.get('m');$('#bd').value=q.get('d');
+if(q.get('c')==='lunar'){$('#cl').checked=true;$('#leapBox').classList.add('on');if(q.get('l')==='1')$('#leap').checked=true}
+if(q.get('t'))$('#bt').value=q.get('t');
+})();
