@@ -1,0 +1,1 @@
+window.SB_URL='https://pmzmnpsiwwzuzhjhhlcs.supabase.co';window.SB_KEY='sb_publishable_SEAS9BGxKmHLncu5gysHzw_l2ot2cVi';window.ADMIN_EMAIL='yellowyj5878@gmail.com';

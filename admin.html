@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1A352E">
+<title>관리자 | 쏙쏙명리</title><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css"></head><style>
+body{background:#eef0ec}.wrap{padding:0 0 60px}
+.top{background:var(--g);color:#fff;padding:18px 18px 22px;position:sticky;top:0;z-index:20}
+.top h1{font-size:19px;display:flex;justify-content:space-between;align-items:center}
+.top h1 button{font:inherit;font-size:12.5px;color:#cfe0d8;background:rgba(255,255,255,.1);border:0;padding:7px 12px;border-radius:99px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.st{background:rgba(255,255,255,.09);border-radius:14px;padding:11px 12px}.st b{display:block;font-size:22px;color:#ffd28a}.st span{font-size:12px;color:#bcd0c7}
+.tools{padding:14px 14px 4px;display:grid;gap:10px}
+.tabs{display:flex;gap:6px;overflow:auto}
+.tabs button{font:inherit;font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:99px;border:1.5px solid #d6dbd5;background:#fff;color:var(--g);white-space:nowrap}
+.tabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.srch{display:flex;gap:8px}.srch input{flex:1;padding:12px 14px;font-size:15px}.srch button{font:inherit;font-weight:700;border:0;background:#fff;border:1.5px solid #d6dbd5;border-radius:14px;padding:0 14px;color:var(--g)}
+.list{padding:8px 14px;display:grid;gap:10px}
+.it{background:#fff;border-radius:18px;padding:15px 16px;box-shadow:0 6px 18px rgba(26,53,46,.06);cursor:pointer;border:1.5px solid transparent}
+.it:active{border-color:var(--g3)}
+.it .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.it .nm{font-weight:800;font-size:17px}.it .nm small{font-weight:600;color:var(--mut);font-size:13px;margin-left:6px}
+.bd{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px}
+.bd.new{background:#fde8d8;color:#c8683a}.bd.seen{background:#e3eefb;color:#2b6cb0}.bd.done{background:#dff3e6;color:#2f7a4b}
+.it .r2{color:var(--mut);font-size:13.5px;margin-top:6px}
+.it .r3{margin-top:8px;font-size:14.5px;color:#333;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{text-align:center;color:var(--mut);padding:50px 20px}
+.login{max-width:420px;margin:12vh auto;padding:28px 22px;background:#fff;border-radius:26px;box-shadow:0 30px 60px -20px rgba(26,53,46,.3);text-align:center}
+.login h1{font-size:22px;margin-bottom:6px}.login p{color:var(--mut);font-size:14.5px;margin-bottom:18px}
+.login input{margin-bottom:12px}
+.msg{font-size:14px;margin-top:12px;font-weight:600}
+.sheet{position:fixed;inset:0;background:rgba(10,20,17,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sh{background:#fff;width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:22px 20px 30px;animation:up .3s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sh h3{font-size:22px;margin-bottom:4px}.sh .meta{color:var(--mut);font-size:13px;margin-bottom:14px}
+.kv{display:grid;grid-template-columns:86px 1fr;gap:8px 10px;font-size:15px;margin-bottom:14px}.kv dt{color:var(--mut);font-weight:600}.kv dd{font-weight:600;margin:0}
+.cn{background:#f6f3ea;border-radius:14px;padding:14px;white-space:pre-wrap;font-size:15px;margin-bottom:14px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btns a,.btns button{font:inherit;font-weight:700;font-size:14.5px;padding:13px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--g);text-align:center;text-decoration:none}
+.btns .pri{background:var(--g);color:#fff;border-color:var(--g)}.btns .dng{color:#b3261e}
+.stp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.stp button{font:inherit;font-weight:700;padding:11px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--mut)}
+.stp button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--g);color:#fff;padding:12px 18px;border-radius:99px;font-weight:700;font-size:14px;z-index:99;display:none}
+</style><body><div class="wrap" id="root">
+<div class="login" id="loginBox"><h1>쏙쏙명리 관리자</h1><p>등록된 이메일로 로그인 링크를 보내 드려요.<br>메일의 버튼을 누르면 로그인돼요.</p>
+<input type="text" id="em" inputmode="email" autocomplete="email" placeholder="이메일"><button class="cta" id="sendLink">로그인 링크 받기</button><div class="msg" id="lmsg"></div></div>
+<div id="app" style="display:none">
+<div class="top"><h1>신청 관리 <button id="out">로그아웃</button></h1><div class="stats"><div class="st"><b id="s1">0</b><span>전체</span></div><div class="st"><b id="s2">0</b><span>새 신청</span></div><div class="st"><b id="s3">0</b><span>오늘</span></div></div></div>
+<div class="tools"><div class="tabs" id="tabs"><button data-f="all" class="on">전체</button><button data-f="new">새 신청</button><button data-f="seen">확인중</button><button data-f="done">완료</button></div>
+<div class="srch"><input type="text" id="q" placeholder="이름·연락처·고민 검색"><button id="csv">CSV</button></div></div>
+<div class="list" id="list"></div></div></div>
+<div class="sheet" id="sheet"><div class="sh" id="sh"></div></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const ST={new:'새 신청',seen:'확인중',done:'완료'};
+const TM={'자시':'00:00','축시':'02:00','인시':'04:00','묘시':'06:00','진시':'08:00','사시':'10:00','오시':'12:00','미시':'14:00','신시':'16:00','유시':'18:00','술시':'20:00','해시':'22:00'};
+let rows=[],filter='all',cur=null;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',1800)};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bd=r=>r.birth_year+'.'+r.birth_month+'.'+r.birth_day+' ('+(r.calendar==='lunar'?'음력'+(r.is_leap?' 윤달':''):'양력')+')';
+const tm=r=>r.birth_time==='unknown'?'모름':r.birth_time;
+const ph=p=>p.replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3');
+const when=s=>{const d=new Date(s);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+$('#em').value=ADMIN_EMAIL;
+$('#sendLink').onclick=async()=>{const email=$('#em').value.trim();$('#lmsg').textContent='보내는 중...';
+const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
+$('#lmsg').style.color=error?'#b3261e':'#2f7a4b';$('#lmsg').textContent=error?'보내지 못했어요: '+error.message:'메일을 보냈어요. 메일함에서 로그인 버튼을 눌러 주세요.'};
+$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+async function load(){const {data,error}=await sb.from('applications').select('*').order('created_at',{ascending:false});
+if(error){toast('불러오기 실패: 관리자 권한이 없어요');console.warn(error);return}rows=data;render()}
+function render(){const q=$('#q').value.trim().toLowerCase();const today=new Date().toDateString();
+$('#s1').textContent=rows.length;$('#s2').textContent=rows.filter(r=>r.status==='new').length;$('#s3').textContent=rows.filter(r=>new Date(r.created_at).toDateString()===today).length;
+const L=rows.filter(r=>(filter==='all'||r.status===filter)&&(!q||(r.name+r.phone+r.concern+(r.memo||'')).toLowerCase().includes(q)));
+$('#list').innerHTML=L.length?L.map(r=>'<div class="it" data-id="'+r.id+'"><div class="r1"><div class="nm">'+esc(r.name)+'<small>'+esc(r.gender)+'</small></div><span class="bd '+r.status+'">'+ST[r.status]+'</span></div><div class="r2">'+bd(r)+' · '+esc(tm(r))+' · '+when(r.created_at)+'</div><div class="r3">'+esc(r.concern)+'</div></div>').join(''):'<div class="empty">신청이 없어요</div>'}
+$('#list').onclick=e=>{const it=e.target.closest('.it');if(it)open(it.dataset.id)};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render()};
+$('#q').oninput=render;
+function manse(r){const t=TM[r.birth_time];return 'https://www.sajulab.kr/manse?d='+r.birth_year+'-'+String(r.birth_month).padStart(2,'0')+'-'+String(r.birth_day).padStart(2,'0')+'&c='+(r.calendar==='lunar'?'lunar':'solar')+'&g='+(r.gender==='남성'?'male':'female')+(t?'&t='+t:'')}
+function open(id){cur=rows.find(r=>r.id===id);const r=cur;
+$('#sh').innerHTML='<h3>'+esc(r.name)+' <small style="font-size:14px;color:#6b7a74">'+esc(r.gender)+'</small></h3><div class="meta">신청 '+when(r.created_at)+'</div>'+
+'<div class="stp">'+Object.keys(ST).map(k=>'<button data-s="'+k+'" class="'+(r.status===k?'on':'')+'">'+ST[k]+'</button>').join('')+'</div>'+
+'<dl class="kv"><dt>연락처</dt><dd><a href="tel:'+r.phone+'">'+ph(r.phone)+'</a></dd><dt>생년월일</dt><dd>'+bd(r)+'</dd><dt>생시</dt><dd>'+esc(tm(r))+'</dd></dl><div class="cn">'+esc(r.concern)+'</div>'+
+'<textarea id="memo" placeholder="메모 (손님에게 보이지 않아요)" style="min-height:80px">'+esc(r.memo||'')+'</textarea>'+
+'<div class="btns"><button class="pri" id="saveMemo">메모 저장</button><a href="'+manse(r)+'" target="_blank">만세력 보기</a><button id="copy">내용 복사</button><button class="dng" id="del">삭제</button></div><div class="btns"><button id="close" style="grid-column:1/-1">닫기</button></div>';
+$('#sheet').classList.add('on')}
+$('#sheet').onclick=async e=>{const r=cur;
+if(e.target.id==='sheet'||e.target.id==='close'){$('#sheet').classList.remove('on');return}
+const s=e.target.closest('[data-s]');if(s){const {error}=await sb.from('applications').update({status:s.dataset.s}).eq('id',r.id);if(!error){r.status=s.dataset.s;open(r.id);render();toast('상태를 바꿨어요')}else toast('실패')}
+if(e.target.id==='saveMemo'){const {error}=await sb.from('applications').update({memo:$('#memo').value}).eq('id',r.id);if(!error){r.memo=$('#memo').value;toast('메모를 저장했어요')}else toast('실패')}
+if(e.target.id==='copy'){const t='[신청] '+r.name+' / '+r.gender+'\n연락처 '+ph(r.phone)+'\n생년월일 '+bd(r)+'\n생시 '+tm(r)+'\n고민: '+r.concern;await navigator.clipboard.writeText(t);toast('복사했어요')}
+if(e.target.id==='del'){if(!confirm(r.name+'님 신청을 삭제할까요? 되돌릴 수 없어요.'))return;const {error}=await sb.from('applications').delete().eq('id',r.id);if(!error){rows=rows.filter(x=>x.id!==r.id);$('#sheet').classList.remove('on');render();toast('삭제했어요')}else toast('실패')}};
+$('#csv').onclick=()=>{const h=['신청일시','이름','성별','연락처','생년월일','달력','윤달','생시','고민','상태','메모'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+const lines=[h.map(q).join(',')].concat(rows.map(r=>[r.created_at,r.name,r.gender,ph(r.phone),r.birth_year+'-'+r.birth_month+'-'+r.birth_day,r.calendar==='lunar'?'음력':'양력',r.is_leap?'윤달':'',tm(r),r.concern,ST[r.status],r.memo].map(q).join(',')));
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv'}));a.download='applications.csv';a.click()};
+sb.auth.onAuthStateChange((_,s)=>{if(s){$('#loginBox').style.display='none';$('#app').style.display='block';if(history.replaceState&&location.hash)history.replaceState(null,'',location.pathname);load()}});
+sb.auth.getSession().then(({data})=>{if(!data.session)$('#loginBox').style.display='block'});
+</script></body></html>
